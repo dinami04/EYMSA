@@ -61,6 +61,7 @@ function RootLayoutNav() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+      <Stack.Screen name="sign-up" options={{ headerShown: false }} />
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="ficha/[id]" options={{ headerShown: false }} />
       <Stack.Screen name="ficha/nueva" options={{ headerShown: false }} />

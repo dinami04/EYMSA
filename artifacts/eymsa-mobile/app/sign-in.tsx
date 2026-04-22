@@ -112,6 +112,11 @@ export default function SignInScreen() {
             <Text style={styles.loginBtnText}>INICIAR SESIÓN</Text>
           )}
         </TouchableOpacity>
+
+        <TouchableOpacity onPress={() => router.push("/sign-up")} style={styles.signUpLink}>
+          <Text style={styles.signUpLinkText}>¿No tiene cuenta? </Text>
+          <Text style={[styles.signUpLinkText, styles.signUpLinkBold]}>Crear cuenta</Text>
+        </TouchableOpacity>
       </View>
 
       <View style={styles.footer}>
@@ -207,6 +212,21 @@ function makeStyles(colors: ReturnType<typeof useColors>, insets: ReturnType<typ
       fontSize: 15,
       fontFamily: "Inter_700Bold",
       letterSpacing: 1,
+    },
+    signUpLink: {
+      flexDirection: "row",
+      justifyContent: "center",
+      alignItems: "center",
+      paddingVertical: 14,
+    },
+    signUpLinkText: {
+      fontSize: 14,
+      color: colors.mutedForeground,
+      fontFamily: "Inter_400Regular",
+    },
+    signUpLinkBold: {
+      color: colors.primary,
+      fontFamily: "Inter_600SemiBold",
     },
     footer: { alignItems: "center", marginTop: "auto" as any },
     footerText: { fontSize: 13, color: colors.mutedForeground, fontFamily: "Inter_500Medium" },
