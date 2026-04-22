@@ -6,7 +6,7 @@ import {
   useFonts,
 } from "@expo-google-fonts/inter";
 import { ClerkProvider, useAuth } from "@clerk/clerk-expo";
-import * as SecureStore from "expo-secure-store";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -14,7 +14,6 @@ import React, { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { Platform } from "react-native";
 import { setBaseUrl, setAuthTokenGetter } from "@workspace/api-client-react";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 
@@ -30,12 +29,10 @@ const clerkPublishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY ?? "";
 
 const tokenCache = {
   async getToken(key: string) {
-    if (Platform.OS === "web") return null;
-    try { return await SecureStore.getItemAsync(key); } catch { return null; }
+    try { return await AsyncStorage.getItem(key); } catch { return null; }
   },
   async saveToken(key: string, value: string) {
-    if (Platform.OS === "web") return;
-    try { await SecureStore.setItemAsync(key, value); } catch {}
+    try { await AsyncStorage.setItem(key, value); } catch {}
   },
 };
 
