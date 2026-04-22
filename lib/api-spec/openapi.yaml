@@ -3,20 +3,26 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: EYMSA - Fichas Técnicas API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: fichas
+    description: Fichas técnicas operations
+  - name: users
+    description: User management operations
+  - name: stats
+    description: Dashboard statistics
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +30,376 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /fichas:
+    get:
+      operationId: getFichas
+      tags: [fichas]
+      summary: List all fichas técnicas
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: engineerId
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of fichas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FichaTecnica"
+    post:
+      operationId: createFicha
+      tags: [fichas]
+      summary: Create a new ficha técnica
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateFichaBody"
+      responses:
+        "201":
+          description: Created ficha
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FichaTecnica"
+
+  /fichas/{id}:
+    get:
+      operationId: getFicha
+      tags: [fichas]
+      summary: Get a ficha técnica by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Ficha técnica
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FichaTecnica"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateFicha
+      tags: [fichas]
+      summary: Update a ficha técnica
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateFichaBody"
+      responses:
+        "200":
+          description: Updated ficha
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FichaTecnica"
+    delete:
+      operationId: deleteFicha
+      tags: [fichas]
+      summary: Delete a ficha técnica
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /fichas/{id}/photos:
+    post:
+      operationId: addFichaPhoto
+      tags: [fichas]
+      summary: Add a photo to a ficha técnica
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddPhotoBody"
+      responses:
+        "201":
+          description: Added photo
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FichaPhoto"
+
+  /fichas/{id}/photos/{photoId}:
+    delete:
+      operationId: deleteFichaPhoto
+      tags: [fichas]
+      summary: Delete a photo from a ficha
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: photoId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /fichas/{id}/mantenimientos:
+    get:
+      operationId: getFichaMantenimientos
+      tags: [fichas]
+      summary: Get maintenance schedule for a ficha
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of mantenimientos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Mantenimiento"
+    post:
+      operationId: upsertMantenimiento
+      tags: [fichas]
+      summary: Create or update a maintenance record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpsertMantenimientoBody"
+      responses:
+        "200":
+          description: Upserted mantenimiento
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mantenimiento"
+
+  /fichas/{id}/bitacora:
+    get:
+      operationId: getFichaBitacora
+      tags: [fichas]
+      summary: Get service log for a ficha
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of bitacora entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BitacoraEntry"
+    post:
+      operationId: createBitacoraEntry
+      tags: [fichas]
+      summary: Add a service log entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBitacoraBody"
+      responses:
+        "201":
+          description: Created bitacora entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BitacoraEntry"
+
+  /fichas/{id}/bitacora/{entryId}:
+    delete:
+      operationId: deleteBitacoraEntry
+      tags: [fichas]
+      summary: Delete a bitacora entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: entryId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /users:
+    get:
+      operationId: getUsers
+      tags: [users]
+      summary: List all users (admin only)
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AppUser"
+    post:
+      operationId: createUser
+      tags: [users]
+      summary: Create or update user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserBody"
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppUser"
+
+  /users/me:
+    get:
+      operationId: getMe
+      tags: [users]
+      summary: Get current user profile
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppUser"
+
+  /users/{userId}/role:
+    patch:
+      operationId: updateUserRole
+      tags: [users]
+      summary: Update user role (admin only)
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateRoleBody"
+      responses:
+        "200":
+          description: Updated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppUser"
+
+  /stats/dashboard:
+    get:
+      operationId: getDashboardStats
+      tags: [stats]
+      summary: Get dashboard summary statistics
+      responses:
+        "200":
+          description: Dashboard statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /stats/recent:
+    get:
+      operationId: getRecentFichas
+      tags: [stats]
+      summary: Get recently created fichas
+      responses:
+        "200":
+          description: Recent fichas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FichaTecnica"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +410,519 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+      required:
+        - success
+
+    AppUser:
+      type: object
+      properties:
+        id:
+          type: integer
+        clerkId:
+          type: string
+        email:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+          enum: [admin, engineer]
+        createdAt:
+          type: string
+      required:
+        - id
+        - clerkId
+        - email
+        - name
+        - role
+        - createdAt
+
+    CreateUserBody:
+      type: object
+      properties:
+        clerkId:
+          type: string
+        email:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+          enum: [admin, engineer]
+      required:
+        - clerkId
+        - email
+        - name
+
+    UpdateRoleBody:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [admin, engineer]
+      required:
+        - role
+
+    FichaTecnica:
+      type: object
+      properties:
+        id:
+          type: integer
+        serie:
+          type: ["string", "null"]
+        # Información del Cliente
+        cliente:
+          type: ["string", "null"]
+        direccion:
+          type: ["string", "null"]
+        ciudad:
+          type: ["string", "null"]
+        estado:
+          type: ["string", "null"]
+        noCliente:
+          type: ["string", "null"]
+        noProyecto:
+          type: ["string", "null"]
+        noContrato:
+          type: ["string", "null"]
+        # Información del Equipo
+        equipo:
+          type: ["string", "null"]
+        modelo:
+          type: ["string", "null"]
+        marca:
+          type: ["string", "null"]
+        ubicacion:
+          type: ["string", "null"]
+        admin:
+          type: ["string", "null"]
+        tipo:
+          type: ["string", "null"]
+        # Características Técnicas - Mesa
+        mesa:
+          type: ["string", "null"]
+        alimentacion:
+          type: ["string", "null"]
+        frecuencia:
+          type: ["string", "null"]
+        corrienteMax:
+          type: ["string", "null"]
+        potenciaEntrada:
+          type: ["string", "null"]
+        alturaPisoTablero:
+          type: ["string", "null"]
+        peso:
+          type: ["string", "null"]
+        capacidadCargaPaciente:
+          type: ["string", "null"]
+        # Tablero
+        tablero:
+          type: ["string", "null"]
+        columna:
+          type: ["string", "null"]
+        autoseguimiento:
+          type: ["string", "null"]
+        # Generador
+        generador:
+          type: ["string", "null"]
+        potencia:
+          type: ["string", "null"]
+        kvp:
+          type: ["string", "null"]
+        alimentacionElectrica:
+          type: ["string", "null"]
+        otros:
+          type: ["string", "null"]
+        # Tubo de Rayos X
+        tuboPotencia:
+          type: ["string", "null"]
+        tensionMax:
+          type: ["string", "null"]
+        velocidadAnodo:
+          type: ["string", "null"]
+        pfFino:
+          type: ["string", "null"]
+        pfGrueso:
+          type: ["string", "null"]
+        capacidadEnfriamiento:
+          type: ["string", "null"]
+        serieInserto:
+          type: ["string", "null"]
+        serieHousing:
+          type: ["string", "null"]
+        # Condiciones Ambientales
+        rangoTemperaturaAmbiente:
+          type: ["string", "null"]
+        humedadRelativa:
+          type: ["string", "null"]
+        presionAtmosferica:
+          type: ["string", "null"]
+        # Equipos adicionales
+        equiposAdicionalesNombre:
+          type: ["string", "null"]
+        # Fechas
+        fechaTerminoInstalacion:
+          type: ["string", "null"]
+        finGarantiaProgramada:
+          type: ["string", "null"]
+        # Meta
+        status:
+          type: string
+          enum: [draft, active, archived]
+        engineerId:
+          type: string
+        engineerName:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+        photos:
+          type: array
+          items:
+            $ref: "#/components/schemas/FichaPhoto"
+      required:
+        - id
+        - status
+        - engineerId
+        - createdAt
+        - updatedAt
+
+    CreateFichaBody:
+      type: object
+      properties:
+        serie:
+          type: ["string", "null"]
+        cliente:
+          type: ["string", "null"]
+        direccion:
+          type: ["string", "null"]
+        ciudad:
+          type: ["string", "null"]
+        estado:
+          type: ["string", "null"]
+        noCliente:
+          type: ["string", "null"]
+        noProyecto:
+          type: ["string", "null"]
+        noContrato:
+          type: ["string", "null"]
+        equipo:
+          type: ["string", "null"]
+        modelo:
+          type: ["string", "null"]
+        marca:
+          type: ["string", "null"]
+        ubicacion:
+          type: ["string", "null"]
+        admin:
+          type: ["string", "null"]
+        tipo:
+          type: ["string", "null"]
+        mesa:
+          type: ["string", "null"]
+        alimentacion:
+          type: ["string", "null"]
+        frecuencia:
+          type: ["string", "null"]
+        corrienteMax:
+          type: ["string", "null"]
+        potenciaEntrada:
+          type: ["string", "null"]
+        alturaPisoTablero:
+          type: ["string", "null"]
+        peso:
+          type: ["string", "null"]
+        capacidadCargaPaciente:
+          type: ["string", "null"]
+        tablero:
+          type: ["string", "null"]
+        columna:
+          type: ["string", "null"]
+        autoseguimiento:
+          type: ["string", "null"]
+        generador:
+          type: ["string", "null"]
+        potencia:
+          type: ["string", "null"]
+        kvp:
+          type: ["string", "null"]
+        alimentacionElectrica:
+          type: ["string", "null"]
+        otros:
+          type: ["string", "null"]
+        tuboPotencia:
+          type: ["string", "null"]
+        tensionMax:
+          type: ["string", "null"]
+        velocidadAnodo:
+          type: ["string", "null"]
+        pfFino:
+          type: ["string", "null"]
+        pfGrueso:
+          type: ["string", "null"]
+        capacidadEnfriamiento:
+          type: ["string", "null"]
+        serieInserto:
+          type: ["string", "null"]
+        serieHousing:
+          type: ["string", "null"]
+        rangoTemperaturaAmbiente:
+          type: ["string", "null"]
+        humedadRelativa:
+          type: ["string", "null"]
+        presionAtmosferica:
+          type: ["string", "null"]
+        equiposAdicionalesNombre:
+          type: ["string", "null"]
+        fechaTerminoInstalacion:
+          type: ["string", "null"]
+        finGarantiaProgramada:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [draft, active, archived]
+
+    UpdateFichaBody:
+      type: object
+      properties:
+        serie:
+          type: ["string", "null"]
+        cliente:
+          type: ["string", "null"]
+        direccion:
+          type: ["string", "null"]
+        ciudad:
+          type: ["string", "null"]
+        estado:
+          type: ["string", "null"]
+        noCliente:
+          type: ["string", "null"]
+        noProyecto:
+          type: ["string", "null"]
+        noContrato:
+          type: ["string", "null"]
+        equipo:
+          type: ["string", "null"]
+        modelo:
+          type: ["string", "null"]
+        marca:
+          type: ["string", "null"]
+        ubicacion:
+          type: ["string", "null"]
+        admin:
+          type: ["string", "null"]
+        tipo:
+          type: ["string", "null"]
+        mesa:
+          type: ["string", "null"]
+        alimentacion:
+          type: ["string", "null"]
+        frecuencia:
+          type: ["string", "null"]
+        corrienteMax:
+          type: ["string", "null"]
+        potenciaEntrada:
+          type: ["string", "null"]
+        alturaPisoTablero:
+          type: ["string", "null"]
+        peso:
+          type: ["string", "null"]
+        capacidadCargaPaciente:
+          type: ["string", "null"]
+        tablero:
+          type: ["string", "null"]
+        columna:
+          type: ["string", "null"]
+        autoseguimiento:
+          type: ["string", "null"]
+        generador:
+          type: ["string", "null"]
+        potencia:
+          type: ["string", "null"]
+        kvp:
+          type: ["string", "null"]
+        alimentacionElectrica:
+          type: ["string", "null"]
+        otros:
+          type: ["string", "null"]
+        tuboPotencia:
+          type: ["string", "null"]
+        tensionMax:
+          type: ["string", "null"]
+        velocidadAnodo:
+          type: ["string", "null"]
+        pfFino:
+          type: ["string", "null"]
+        pfGrueso:
+          type: ["string", "null"]
+        capacidadEnfriamiento:
+          type: ["string", "null"]
+        serieInserto:
+          type: ["string", "null"]
+        serieHousing:
+          type: ["string", "null"]
+        rangoTemperaturaAmbiente:
+          type: ["string", "null"]
+        humedadRelativa:
+          type: ["string", "null"]
+        presionAtmosferica:
+          type: ["string", "null"]
+        equiposAdicionalesNombre:
+          type: ["string", "null"]
+        fechaTerminoInstalacion:
+          type: ["string", "null"]
+        finGarantiaProgramada:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [draft, active, archived]
+
+    FichaPhoto:
+      type: object
+      properties:
+        id:
+          type: integer
+        fichaId:
+          type: integer
+        url:
+          type: string
+        filename:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - fichaId
+        - url
+        - filename
+        - createdAt
+
+    AddPhotoBody:
+      type: object
+      properties:
+        url:
+          type: string
+        filename:
+          type: string
+        dataUrl:
+          type: ["string", "null"]
+      required:
+        - url
+        - filename
+
+    Mantenimiento:
+      type: object
+      properties:
+        id:
+          type: integer
+        fichaId:
+          type: integer
+        mesAnio:
+          type: string
+        mes:
+          type: string
+        anio:
+          type: integer
+        programada:
+          type: ["string", "null"]
+        cumple:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        - id
+        - fichaId
+        - mesAnio
+        - mes
+        - anio
+        - createdAt
+
+    UpsertMantenimientoBody:
+      type: object
+      properties:
+        mesAnio:
+          type: string
+        mes:
+          type: string
+        anio:
+          type: integer
+        programada:
+          type: ["string", "null"]
+        cumple:
+          type: ["string", "null"]
+      required:
+        - mesAnio
+        - mes
+        - anio
+
+    BitacoraEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        fichaId:
+          type: integer
+        fecha:
+          type: string
+        descripcion:
+          type: string
+        ordenServicio:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        - id
+        - fichaId
+        - fecha
+        - descripcion
+        - createdAt
+
+    CreateBitacoraBody:
+      type: object
+      properties:
+        fecha:
+          type: string
+        descripcion:
+          type: string
+        ordenServicio:
+          type: ["string", "null"]
+      required:
+        - fecha
+        - descripcion
+
+    DashboardStats:
+      type: object
+      properties:
+        totalFichas:
+          type: integer
+        fichasActivas:
+          type: integer
+        fichasDraft:
+          type: integer
+        fichasArchivadas:
+          type: integer
+        totalIngenieros:
+          type: integer
+        mantenimientosProximos:
+          type: integer
+      required:
+        - totalFichas
+        - fichasActivas
+        - fichasDraft
+        - fichasArchivadas
+        - totalIngenieros
+        - mantenimientosProximos

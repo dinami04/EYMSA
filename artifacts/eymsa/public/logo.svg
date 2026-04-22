@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+  <!-- EYMSA Logo: Electrónica y Medicina SA -->
+  <!-- Clean, medical/tech inspired mark -->
+  <g transform="translate(20, 20)">
+    <!-- Hexagon/Molecule inspired tech mark -->
+    <path d="M 40 0 L 75 20 L 75 60 L 40 80 L 5 60 L 5 20 Z" fill="none" stroke="#008080" stroke-width="8" stroke-linejoin="round" />
+    <circle cx="40" cy="40" r="12" fill="#0A2540" />
+    <line x1="40" y1="5" x2="40" y2="28" stroke="#008080" stroke-width="6" />
+    <line x1="12" y1="22" x2="30" y2="33" stroke="#008080" stroke-width="6" />
+    <line x1="68" y1="22" x2="50" y2="33" stroke="#008080" stroke-width="6" />
+    <line x1="12" y1="58" x2="30" y2="47" stroke="#008080" stroke-width="6" />
+    <line x1="68" y1="58" x2="50" y2="47" stroke="#008080" stroke-width="6" />
+  </g>
+  <text x="120" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="48" fill="#0A2540" letter-spacing="-1">EYMSA</text>
+  <text x="123" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="500" font-size="14" fill="#008080" letter-spacing="2">ELECTRÓNICA Y MEDICINA S.A.</text>
+</svg>
