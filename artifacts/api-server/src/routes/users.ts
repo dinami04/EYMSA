@@ -11,6 +11,14 @@ import {
 
 const router: IRouter = Router();
 
+function serializeUser(u: any) {
+  return {
+    ...u,
+    createdAt: u.createdAt instanceof Date ? u.createdAt.toISOString() : u.createdAt,
+    updatedAt: u.updatedAt instanceof Date ? u.updatedAt.toISOString() : u.updatedAt,
+  };
+}
+
 // Get current user profile
 router.get("/users/me", requireAuth, async (req, res): Promise<void> => {
   const clerkId = (req as any).clerkId as string;
@@ -19,13 +27,13 @@ router.get("/users/me", requireAuth, async (req, res): Promise<void> => {
     res.status(404).json({ error: "User not found" });
     return;
   }
-  res.json(GetMeResponse.parse(user));
+  res.json(GetMeResponse.parse(serializeUser(user)));
 });
 
 // List all users (admin only)
 router.get("/users", requireAdmin, async (_req, res): Promise<void> => {
   const users = await db.select().from(usersTable).orderBy(usersTable.createdAt);
-  res.json(users.map(u => GetUsersResponseItem.parse(u)));
+  res.json(users.map(u => GetUsersResponseItem.parse(serializeUser(u))));
 });
 
 // Create or update user profile (called after Clerk sign-in)
@@ -45,7 +53,7 @@ router.post("/users", requireAuth, async (req, res): Promise<void> => {
       .set({ name: parsed.data.name, email: parsed.data.email })
       .where(eq(usersTable.clerkId, clerkId))
       .returning();
-    res.json(GetMeResponse.parse(updated));
+    res.json(GetMeResponse.parse(serializeUser(updated)));
     return;
   }
 
@@ -58,7 +66,7 @@ router.post("/users", requireAuth, async (req, res): Promise<void> => {
       role: parsed.data.role ?? "engineer",
     })
     .returning();
-  res.json(GetMeResponse.parse(newUser));
+  res.json(GetMeResponse.parse(serializeUser(newUser)));
 });
 
 // Update user role (admin only)
@@ -80,7 +88,7 @@ router.patch("/users/:userId/role", requireAdmin, async (req, res): Promise<void
     res.status(404).json({ error: "User not found" });
     return;
   }
-  res.json(GetMeResponse.parse(updated));
+  res.json(GetMeResponse.parse(serializeUser(updated)));
 });
 
 export default router;

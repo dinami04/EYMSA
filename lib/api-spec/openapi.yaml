@@ -498,6 +498,8 @@ components:
           type: ["string", "null"]
         noContrato:
           type: ["string", "null"]
+        noOrdenServicio:
+          type: ["string", "null"]
         # Información del Equipo
         equipo:
           type: ["string", "null"]
@@ -620,6 +622,8 @@ components:
           type: ["string", "null"]
         noContrato:
           type: ["string", "null"]
+        noOrdenServicio:
+          type: ["string", "null"]
         equipo:
           type: ["string", "null"]
         modelo:
@@ -714,6 +718,8 @@ components:
         noProyecto:
           type: ["string", "null"]
         noContrato:
+          type: ["string", "null"]
+        noOrdenServicio:
           type: ["string", "null"]
         equipo:
           type: ["string", "null"]

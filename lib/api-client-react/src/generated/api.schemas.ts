@@ -96,6 +96,8 @@ export interface FichaTecnica {
   /** @nullable */
   noContrato?: string | null;
   /** @nullable */
+  noOrdenServicio?: string | null;
+  /** @nullable */
   equipo?: string | null;
   /** @nullable */
   modelo?: string | null;
@@ -203,6 +205,8 @@ export interface CreateFichaBody {
   /** @nullable */
   noContrato?: string | null;
   /** @nullable */
+  noOrdenServicio?: string | null;
+  /** @nullable */
   equipo?: string | null;
   /** @nullable */
   modelo?: string | null;
@@ -303,6 +307,8 @@ export interface UpdateFichaBody {
   noProyecto?: string | null;
   /** @nullable */
   noContrato?: string | null;
+  /** @nullable */
+  noOrdenServicio?: string | null;
   /** @nullable */
   equipo?: string | null;
   /** @nullable */

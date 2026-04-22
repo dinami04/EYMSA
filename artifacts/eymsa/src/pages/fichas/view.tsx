@@ -209,6 +209,7 @@ export default function FichaViewPage() {
                   <DataRow label="No. Cliente" value={ficha.noCliente} />
                   <DataRow label="No. Proyecto" value={ficha.noProyecto} />
                   <DataRow label="No. Contrato" value={ficha.noContrato} />
+                  <DataRow label="No. Orden de Servicio" value={ficha.noOrdenServicio} />
                 </div>
               </CardContent>
             </Card>

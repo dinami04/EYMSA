@@ -23,6 +23,7 @@ const fichaSchema = z.object({
   noCliente: z.string().optional().nullable(),
   noProyecto: z.string().optional().nullable(),
   noContrato: z.string().optional().nullable(),
+  noOrdenServicio: z.string().optional().nullable(),
   equipo: z.string().min(1, "Requerido"),
   modelo: z.string().optional().nullable(),
   marca: z.string().optional().nullable(),
@@ -163,6 +164,9 @@ export function FichaForm({ initialData, isEditing = false }: FichaFormProps) {
                   )} />
                   <FormField control={form.control} name="noContrato" render={({ field }) => (
                     <FormItem><FormLabel>No. Contrato</FormLabel><FormControl><Input {...field} value={field.value || ""} /></FormControl><FormMessage /></FormItem>
+                  )} />
+                  <FormField control={form.control} name="noOrdenServicio" render={({ field }) => (
+                    <FormItem><FormLabel>No. Orden de Servicio</FormLabel><FormControl><Input {...field} value={field.value || ""} /></FormControl><FormMessage /></FormItem>
                   )} />
                 </div>
               </TabsContent>

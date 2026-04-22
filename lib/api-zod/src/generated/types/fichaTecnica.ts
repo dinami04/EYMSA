@@ -27,6 +27,8 @@ export interface FichaTecnica {
   /** @nullable */
   noContrato?: string | null;
   /** @nullable */
+  noOrdenServicio?: string | null;
+  /** @nullable */
   equipo?: string | null;
   /** @nullable */
   modelo?: string | null;
