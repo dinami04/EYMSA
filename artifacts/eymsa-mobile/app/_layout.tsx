@@ -46,7 +46,7 @@ function AuthGate({ children }: { children: React.ReactNode }) {
     setAuthTokenGetter(async () => {
       try { return await getToken(); } catch { return null; }
     });
-    const inAuthGroup = segments[0] === "sign-in";
+    const inAuthGroup = segments[0] === "sign-in" || segments[0] === "sign-up";
     if (!isSignedIn && !inAuthGroup) {
       router.replace("/sign-in");
     } else if (isSignedIn && inAuthGroup) {
