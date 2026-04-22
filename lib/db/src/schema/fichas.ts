@@ -33,6 +33,7 @@ export const fichasTecnicasTable = pgTable("fichas_tecnicas", {
   noCliente: text("no_cliente"),
   noProyecto: text("no_proyecto"),
   noContrato: text("no_contrato"),
+  noOrdenServicio: text("no_orden_servicio"),
   // Información del Equipo
   equipo: text("equipo"),
   modelo: text("modelo"),
